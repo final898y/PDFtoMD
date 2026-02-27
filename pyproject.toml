@@ -1,0 +1,33 @@
+[project]
+name = "pdftomd"
+version = "0.1.0"
+description = "使用 marker-pdf 將 PDF 轉換為 Markdown，支援 GPU 加速"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "marker-pdf>=1.10.2",
+    "torch",
+    "torchvision",
+]
+
+[project.scripts]
+pdftomd = "pdftomd.main:convert_pdfs"
+
+[tool.uv]
+# 設定專門的 CUDA 倉庫
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true  # 只有明確指定的套件才會從這裡抓
+
+# 強制將 torch 相關套件指向 CUDA 倉庫
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
