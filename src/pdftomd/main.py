@@ -40,7 +40,6 @@ def convert_pdfs():
                 "marker_single", 
                 pdf_path, 
                 "--output_dir", str(OUTPUT_DIR),
-                "--batch_multiplier", "2"  # 調整批次倍數以優化效能
             ], check=True)
             print(f"[OK] {pdf_name}.pdf 轉換完成。")
         except subprocess.CalledProcessError as e:
